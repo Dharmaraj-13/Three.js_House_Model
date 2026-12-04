@@ -1,4 +1,4 @@
-# Avinash House — Interactive 3D Architectural Model
+# Interactive 3D Architectural Model
 
 Interactive, dimensionally accurate 3D architectural model generated directly from the CAD vector PDFs in `PDF/`.
 
