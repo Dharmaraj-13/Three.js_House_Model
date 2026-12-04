@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Netlify CLI local link state
+.netlify/
+
+# Production builds & Vite caches
+dist/
+dist-portable/
+.vite/
+*.local
+
+# TypeScript incremental build cache
+tsconfig.tsbuildinfo
+
+# Environment variables & logs
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python script caches (scripts/)
+__pycache__/
+*.py[cod]
+
+# Source CAD blueprints (keep local / out of Git)
+PDF/
+
+# Generated viewer exports (if saved inside the project folder)
+*.glb
+avinash-house-*.png
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
