@@ -48,7 +48,19 @@ SPEC = {
         "boreWell": {"x": 1.0, "y": 1.0, "diameter": 1.1},
         "sump": {"x0": 4.24, "y0": 3.46, "x1": 7.44, "y1": 8.19},
         "septicTank": {"x0": 12.82, "y0": 6.08, "x1": 16.02, "y1": 10.82},
-        "car": {"x": 14.44, "y": 10.28, "width": 5.68, "length": 12.94, "heading": "south"},
+        # 2024 Maruti Suzuki Swift (3860 x 1735 x 1520 mm, 2133 mm w/ mirrors)
+        # Shifted from raw CAD center x=14.44 -> x=13.50 so West wing mirror stays 9" clear of C1-W4 pillar (x=17.75),
+        # and centered at y=10.50 for equal 14" front/rear clearances inside the 15'0" parking bay.
+        "car": {
+            "x": 13.5,
+            "y": 10.5,
+            "width": 5.692,
+            "length": 12.664,
+            "height": 4.987,
+            "widthWithMirrors": 6.998,
+            "wheelbase": 8.038,
+            "heading": "south",
+        },
     },
     "columns": [
         # Row 4 (North / Front - exposed inside open Car Parking on Ground Floor)

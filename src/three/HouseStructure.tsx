@@ -419,19 +419,26 @@ export const HouseStructure: React.FC<HouseStructureProps> = ({
           <boxGeometry args={[2.0 * FT_TO_M, 4.8 * FT_TO_M, 0.4 * FT_TO_M]} />
         </mesh>
 
-        {/* Sliding MS + Teak Slat Gate (slid open to side for clean driveway entry) */}
-        <group position={[toThreeXZ(13.8, 0.4)[0], 2.3 * FT_TO_M, toThreeXZ(13.8, 0.4)[1]]}>
-          <mesh material={mats.darkMetal} castShadow>
-            <boxGeometry args={[8.4 * FT_TO_M, 4.4 * FT_TO_M, 0.055]} />
-          </mesh>
-          {Array.from({ length: 11 }).map((_, i) => (
-            <mesh key={i} position={[(-3.8 + i * 0.76) * FT_TO_M, 0, 0.032]} material={mats.wood} castShadow>
-              <boxGeometry args={[0.38 * FT_TO_M, 4.0 * FT_TO_M, 0.025]} />
-            </mesh>
+        {/* Two-Leaf Telescopic Sliding Gate (parked open on East half x=3.70..9.85, leaving 7'-11" West driveway aligned with Swift bay) */}
+        <group name="TelescopicDrivewayGate">
+          {[
+            { cx: 6.775, cz: 0.32, w: 6.15 },
+            { cx: 6.9, cz: 0.58, w: 5.9 },
+          ].map((leaf, li) => (
+            <group key={li} position={[toThreeXZ(leaf.cx, leaf.cz)[0], 2.3 * FT_TO_M, toThreeXZ(leaf.cx, leaf.cz)[1]]}>
+              <mesh material={mats.darkMetal} castShadow>
+                <boxGeometry args={[leaf.w * FT_TO_M, 4.4 * FT_TO_M, 0.048]} />
+              </mesh>
+              {Array.from({ length: 8 }).map((_, i) => (
+                <mesh key={i} position={[(-leaf.w / 2 + 0.45 + i * 0.74) * FT_TO_M, 0, -0.028]} material={mats.wood} castShadow>
+                  <boxGeometry args={[0.36 * FT_TO_M, 4.0 * FT_TO_M, 0.022]} />
+                </mesh>
+              ))}
+            </group>
           ))}
         </group>
 
-        {/* Site Utilities: Bore Well, Sump, Septic Tank */}
+        {/* Site Utilities: Bore Well, Flush Sump & Septic Tank Inspection Slabs */}
         <group position={toThree(spec.site.boreWell.x, 0.25, spec.site.boreWell.y)}>
           <mesh material={mats.concrete} castShadow>
             <cylinderGeometry args={[0.55 * FT_TO_M, 0.55 * FT_TO_M, 0.5 * FT_TO_M, 16]} />
@@ -441,24 +448,24 @@ export const HouseStructure: React.FC<HouseStructureProps> = ({
           </mesh>
         </group>
         <mesh
-          position={toThree((spec.site.sump.x0 + spec.site.sump.x1) / 2, 0.78, (spec.site.sump.y0 + spec.site.sump.y1) / 2)}
+          position={toThree((spec.site.sump.x0 + spec.site.sump.x1) / 2, 0.758, (spec.site.sump.y0 + spec.site.sump.y1) / 2)}
           material={mats.concrete}
           receiveShadow
         >
-          <boxGeometry args={[(spec.site.sump.x1 - spec.site.sump.x0) * FT_TO_M, 0.08 * FT_TO_M, (spec.site.sump.y1 - spec.site.sump.y0) * FT_TO_M]} />
+          <boxGeometry args={[(spec.site.sump.x1 - spec.site.sump.x0) * FT_TO_M, 0.03 * FT_TO_M, (spec.site.sump.y1 - spec.site.sump.y0) * FT_TO_M]} />
         </mesh>
         <mesh
-          position={toThree((spec.site.sump.x0 + spec.site.sump.x1) / 2, 0.84, (spec.site.sump.y0 + spec.site.sump.y1) / 2)}
+          position={toThree((spec.site.sump.x0 + spec.site.sump.x1) / 2, 0.774, (spec.site.sump.y0 + spec.site.sump.y1) / 2)}
           material={mats.brushedSteel}
         >
-          <boxGeometry args={[1.5 * FT_TO_M, 0.04, 1.5 * FT_TO_M]} />
+          <boxGeometry args={[1.5 * FT_TO_M, 0.015, 1.5 * FT_TO_M]} />
         </mesh>
         <mesh
-          position={toThree((spec.site.septicTank.x0 + spec.site.septicTank.x1) / 2, 0.78, (spec.site.septicTank.y0 + spec.site.septicTank.y1) / 2)}
+          position={toThree((spec.site.septicTank.x0 + spec.site.septicTank.x1) / 2, 0.758, (spec.site.septicTank.y0 + spec.site.septicTank.y1) / 2)}
           material={mats.concrete}
           receiveShadow
         >
-          <boxGeometry args={[(spec.site.septicTank.x1 - spec.site.septicTank.x0) * FT_TO_M, 0.08 * FT_TO_M, (spec.site.septicTank.y1 - spec.site.septicTank.y0) * FT_TO_M]} />
+          <boxGeometry args={[(spec.site.septicTank.x1 - spec.site.septicTank.x0) * FT_TO_M, 0.03 * FT_TO_M, (spec.site.septicTank.y1 - spec.site.septicTank.y0) * FT_TO_M]} />
         </mesh>
 
         {/* Front Entry Granite Steps */}

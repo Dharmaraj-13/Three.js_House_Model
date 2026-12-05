@@ -265,6 +265,7 @@ export default function App() {
           />
           <InteriorFurnishings
             mats={mats}
+            carSpec={houseSpec.site.car}
             visibleFloors={visibleFloors}
             showFurniture={showFurniture}
             lightingMode={lightingMode}

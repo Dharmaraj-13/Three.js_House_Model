@@ -26,11 +26,13 @@ pnpm-debug.log*
 __pycache__/
 *.py[cod]
 
-# Source CAD blueprints (keep local / out of Git)
+# Source CAD blueprints & raw downloaded model archives (keep out of Git)
 PDF/
+Modal/
 
-# Generated viewer exports (if saved inside the project folder)
-*.glb
+# Generated viewer exports (keep bundled model assets in public/assets tracked)
+/*.glb
+!public/assets/models/*.glb
 avinash-house-*.png
 
 # Editor & OS files

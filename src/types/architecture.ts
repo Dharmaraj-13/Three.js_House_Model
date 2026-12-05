@@ -114,7 +114,16 @@ export interface HouseSpec {
     boreWell: { x: number; y: number; diameter: number };
     sump: { x0: number; y0: number; x1: number; y1: number };
     septicTank: { x0: number; y0: number; x1: number; y1: number };
-    car: { x: number; y: number; width: number; length: number; heading: string };
+    car: {
+      x: number;
+      y: number;
+      width: number;
+      length: number;
+      height?: number;
+      widthWithMirrors?: number;
+      wheelbase?: number;
+      heading: string;
+    };
   };
   columns: ColumnSpec[];
   floors: {

@@ -1,11 +1,13 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { FloorKey, LightingMode } from '../types/architecture';
+import { FloorKey, HouseSpec, LightingMode } from '../types/architecture';
 import { FT_TO_M, toThree } from './geometryUtils';
 import { MaterialLibrary } from './materials';
+import { SwiftCarModel } from './SwiftCarModel';
 
 interface InteriorsProps {
   mats: MaterialLibrary;
+  carSpec: HouseSpec['site']['car'];
   visibleFloors: Record<FloorKey | 'roof', boolean>;
   showFurniture: boolean;
   lightingMode: LightingMode;
@@ -225,170 +227,9 @@ const BathroomFixtures: React.FC<{
   );
 };
 
-/**
- * Sleek modern crossover SUV with clean beveled lower hull + tapered cabin + properly angled glass.
- */
-const ParkedCar: React.FC<{
-  position: [number, number, number];
-  mats: MaterialLibrary;
-  lightsOn: boolean;
-}> = ({ position, mats, lightsOn }) => {
-  const paintMat = useMemo(
-    () =>
-      new THREE.MeshPhysicalMaterial({
-        color: '#2c3d52',
-        metalness: 0.78,
-        roughness: 0.2,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.05,
-        envMapIntensity: 1.65,
-      }),
-    [],
-  );
-  const cabinGlassMat = useMemo(
-    () =>
-      new THREE.MeshPhysicalMaterial({
-        color: '#1e293b',
-        metalness: 0.15,
-        roughness: 0.06,
-        transparent: true,
-        opacity: 0.75,
-        clearcoat: 1.0,
-        envMapIntensity: 2.0,
-      }),
-    [],
-  );
-  const tireMat = useMemo(() => new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.88 }), []);
-  const tailMat = useMemo(
-    () =>
-      new THREE.MeshStandardMaterial({
-        color: '#dc2626',
-        emissive: '#ef4444',
-        emissiveIntensity: lightsOn ? 2.2 : 0.35,
-      }),
-    [lightsOn],
-  );
-
-  // Lower body side silhouette: +X -> +Z (front hood facing South), -X -> -Z (rear trunk)
-  const lowerBodyGeom = useMemo(() => {
-    const shape = new THREE.Shape();
-    shape.moveTo(-1.86, 0.24);
-    shape.lineTo(1.86, 0.24);
-    shape.lineTo(1.94, 0.44);
-    shape.lineTo(1.86, 0.72);
-    shape.lineTo(0.84, 0.82);
-    shape.lineTo(-1.84, 0.82);
-    shape.lineTo(-1.92, 0.56);
-    shape.closePath();
-
-    const g = new THREE.ExtrudeGeometry(shape, {
-      depth: 1.52,
-      bevelEnabled: true,
-      bevelThickness: 0.07,
-      bevelSize: 0.05,
-      bevelSegments: 3,
-    });
-    g.translate(0, 0, -0.76);
-    g.rotateY(-Math.PI / 2);
-    g.computeVertexNormals();
-    return g;
-  }, []);
-
-  // Tapered upper cabin roof silhouette (narrower than lower body!)
-  const cabinGeom = useMemo(() => {
-    const shape = new THREE.Shape();
-    shape.moveTo(-1.55, 0.8);
-    shape.lineTo(0.82, 0.8);
-    shape.lineTo(0.32, 1.28);
-    shape.lineTo(-1.02, 1.28);
-    shape.closePath();
-
-    const g = new THREE.ExtrudeGeometry(shape, {
-      depth: 1.26,
-      bevelEnabled: true,
-      bevelThickness: 0.04,
-      bevelSize: 0.03,
-      bevelSegments: 2,
-    });
-    g.translate(0, 0, -0.63);
-    g.rotateY(-Math.PI / 2);
-    g.computeVertexNormals();
-    return g;
-  }, []);
-
-  return (
-    <group position={position}>
-      <mesh geometry={lowerBodyGeom} material={paintMat} castShadow receiveShadow />
-      <mesh geometry={cabinGeom} material={paintMat} castShadow receiveShadow />
-
-      {/* Flush Tinted Front Windshield (hood z=0.82 -> roof z=0.32) */}
-      <mesh position={[0, 1.05, 0.59]} rotation={[-0.78, 0, 0]} material={cabinGlassMat}>
-        <boxGeometry args={[1.24, 0.66, 0.025]} />
-      </mesh>
-      {/* Flush Rear Hatch Glass (roof z=-1.02 -> trunk z=-1.55) */}
-      <mesh position={[0, 1.05, -1.29]} rotation={[0.82, 0, 0]} material={cabinGlassMat}>
-        <boxGeometry args={[1.22, 0.68, 0.025]} />
-      </mesh>
-      {/* Side Cabin Windows */}
-      {[-0.675, 0.675].map((sx, i) => (
-        <mesh key={i} position={[sx, 1.05, -0.35]} material={cabinGlassMat}>
-          <boxGeometry args={[0.02, 0.36, 1.48]} />
-        </mesh>
-      ))}
-      {/* Side Mirrors & Roof Rails */}
-      {[-0.89, 0.89].map((mx, i) => (
-        <mesh key={i} position={[mx, 0.84, 0.52]} material={paintMat}>
-          <boxGeometry args={[0.16, 0.09, 0.11]} />
-        </mesh>
-      ))}
-      {[-0.5, 0.5].map((rx, i) => (
-        <mesh key={i} position={[rx, 1.33, -0.35]} material={mats.brushedSteel}>
-          <boxGeometry args={[0.035, 0.03, 1.18]} />
-        </mesh>
-      ))}
-
-      {/* Front Grille */}
-      <mesh position={[0, 0.5, 1.95]} material={mats.darkMetal}>
-        <boxGeometry args={[1.1, 0.22, 0.04]} />
-      </mesh>
-
-      {/* 4 Multi-Spoke Alloy Wheels */}
-      {[
-        [-0.78, 0.32, 1.16],
-        [0.78, 0.32, 1.16],
-        [-0.78, 0.32, -1.16],
-        [0.78, 0.32, -1.16],
-      ].map(([wx, wy, wz], i) => (
-        <group key={i} position={[wx, wy, wz]} rotation={[0, 0, Math.PI / 2]}>
-          <mesh material={tireMat} castShadow>
-            <cylinderGeometry args={[0.32, 0.32, 0.22, 24]} />
-          </mesh>
-          <mesh material={mats.brushedSteel}>
-            <cylinderGeometry args={[0.2, 0.2, 0.23, 16]} />
-          </mesh>
-          <mesh material={mats.darkMetal}>
-            <cylinderGeometry args={[0.06, 0.06, 0.24, 10]} />
-          </mesh>
-        </group>
-      ))}
-
-      {/* LED Headlights (South/+Z) & Wrap-around Taillights (North/-Z) */}
-      {[-0.58, 0.58].map((lx, i) => (
-        <group key={i}>
-          <mesh position={[lx, 0.62, 1.92]} material={lightsOn ? mats.emissiveWarm : mats.clearGlass}>
-            <boxGeometry args={[0.3, 0.08, 0.04]} />
-          </mesh>
-          <mesh position={[lx, 0.64, -1.91]} material={tailMat}>
-            <boxGeometry args={[0.32, 0.08, 0.04]} />
-          </mesh>
-        </group>
-      ))}
-    </group>
-  );
-};
-
 export const InteriorFurnishings: React.FC<InteriorsProps> = ({
   mats,
+  carSpec,
   visibleFloors,
   showFurniture,
   lightingMode,
@@ -419,7 +260,12 @@ export const InteriorFurnishings: React.FC<InteriorsProps> = ({
       {/* ==================== GROUND FLOOR FURNISHINGS ==================== */}
       {visibleFloors.ground && (
         <group name="GroundInteriors">
-          <ParkedCar position={toThree(14.44, 0.75, 10.28)} mats={mats} lightsOn={lightsOn} />
+          <SwiftCarModel
+            position={toThree(carSpec.x, 0.75, carSpec.y)}
+            rotationY={carSpec.heading === 'north' ? Math.PI : 0}
+            mats={mats}
+            lightsOn={lightsOn}
+          />
 
           {/* Living Hall Upholstered Sofa + Throw Pillows */}
           <group position={toThree(12.9, 2.0, 28.2)}>

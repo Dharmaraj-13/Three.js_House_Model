@@ -65,10 +65,13 @@
       "y1": 10.82
     },
     "car": {
-      "x": 14.44,
-      "y": 10.28,
-      "width": 5.68,
-      "length": 12.94,
+      "x": 13.5,
+      "y": 10.5,
+      "width": 5.692,
+      "length": 12.664,
+      "height": 4.987,
+      "widthWithMirrors": 6.998,
+      "wheelbase": 8.038,
       "heading": "south"
     }
   },
